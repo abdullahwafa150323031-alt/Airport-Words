@@ -2,6 +2,5 @@ plugins { id 'com.android.application' }
 android {
   namespace 'com.abdo.words'
   compileSdk 34
-  defaultConfig { applicationId 'com.abdo.words'; minSdk 28; targetSdk 34; versionCode 1; versionName '1.0' }
+  defaultConfig { applicationId 'com.abdo.words'; minSdk 29; targetSdk 34; versionCode 4; versionName '2.1' }
 }
-dependencies { implementation 'cz.adaptech.tesseract4android:tesseract4android:4.7.0' }
