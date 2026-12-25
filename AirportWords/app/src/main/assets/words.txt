@@ -1,0 +1,60 @@
+boarding pass|بطاقة الصعود إلى الطائرة
+bustling|مُزدحم، يَعِجُّ بالنشاط
+carry-on|حقيبة يدوية
+checkpoint|نقطة تفتيش أمنية
+departure|رحيل، مغادرة، سفر
+departure lounge|صالة المغادرة
+gate|بوابة
+go with the flow|يتأقلم مع الظرف
+in hot water|في مأزق
+lounge|صالة
+luxury|فاخر
+restrictions|قيود على
+security|أمن
+someone's heart sinks|يشعر بالإحباط، الحزن الشديد
+strike, struck, struck. up for|يبادر بـ، يشرع في
+terminal|مبنى الركاب، محطة رئيسية
+abroad|في الخارج
+amaze, amazed|يندهش
+announce, announced|يُعلن
+announcement|إعلان
+approach, approached|يقترب، يدنو من
+book, booked|يحجز
+check|تفتيش، فحص
+check in, checked in|يسجّل الوصول
+claim|مطالبة
+claim, claimed|يُطالب
+companion|مرافق
+confident|واثق
+confusion|ارتباك
+counter|شباك، مكتب
+critical|حَرِج، مُهم
+deal with|يتعامل مع، يواجه
+delay|تأخير
+destination|وِجهة السفر
+disaster|كارثة
+document|مُستند
+error|خطأ
+examine, examined|يفحص
+mistakenly|بالخطأ
+pack, packed|يُعبّئ، يضع في الحقيبة
+pass, passed|يقضي وقتاً
+passenger|راكب، مسافر
+patient|صبور
+patiently|بصبر
+perfume|عطر
+possible|ممكن
+productively|بشكل مثمر
+prove, proved|يُثبت
+provide, provided|يوفّر
+quick-service|سريع الخدمة
+recommend, recommended|يُوصي
+reduce, reduced|يُقلّل
+report, reported|يُبلّغ
+re-route, re-routed|يُحوّل مسار
+seat|مقعد
+sink, sank, sunk|يهبط، يغوص
+souvenir|تذكار
+staff|طاقم موظفين
+stress|ضغط نفسي
+stressful|مُجهِد
