@@ -1,0 +1,71 @@
+:root {
+  --faheem-glow: rgba(15,118,110,.15);
+}
+
+body {
+  animation: pageAppear .45s ease-out;
+}
+
+section.on {
+  animation: screenEnter .35s ease-out;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .18s ease, background .2s ease, box-shadow .2s ease;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+.main, #send {
+  box-shadow: 0 4px 14px var(--faheem-glow);
+}
+
+#send:active {
+  transform: scale(.88) rotate(-8deg);
+}
+
+.m {
+  animation: messageEnter .32s ease-out both;
+}
+
+.logo {
+  filter: drop-shadow(0 5px 12px rgba(15,118,110,.12));
+}
+
+#box {
+  transition: box-shadow .25s, border-color .25s;
+}
+
+#box:focus-within {
+  box-shadow: 0 0 0 4px var(--faheem-glow);
+}
+
+aside {
+  transition: transform .3s ease;
+}
+
+@keyframes pageAppear {
+  from { opacity: .7; }
+  to { opacity: 1; }
+}
+
+@keyframes screenEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes messageEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

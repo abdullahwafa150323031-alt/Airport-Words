@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "219379173294",
+    "project_id": "fahim-f4f71",
+    "storage_bucket": "fahim-f4f71.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219379173294:android:80179f1fda83d4ee282a3f",
+        "android_client_info": {
+          "package_name": "com.abdo.words"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQ-U9ZeatwJBX6ycawbmZic3hAlo2JBmg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
