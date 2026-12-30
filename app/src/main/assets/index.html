@@ -68,7 +68,7 @@ aside.open{transform:none;visibility:visible}aside button{display:block;width:10
  <div class="chips" id="modes"></div>
  <div id="box">
   <textarea id="q" rows="2" placeholder="اكتب سؤالك أو صوّر الواجب" aria-label="سؤالك"></textarea>
-  <div class="bar"><button class="ico" id="cam" aria-label="إرفاق صورة"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg></button><span id="note" class="mute"></span><button class="ico" id="send" aria-label="إرسال"></button></div>
+  <div class="bar"><button class="ico" id="cam" aria-label="إرفاق صورة"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg></button><button class="ico" id="mic" aria-label="التحدث إلى فهّيم" title="اضغط للتحدث"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></button><span id="note" class="mute">اضغط الميكروفون للتحدث</span><button class="ico" id="send" aria-label="إرسال"></button></div>
  </div>
  <input type="file" id="file" accept="image/*" hidden>
 </section>
@@ -81,13 +81,16 @@ const LOGO='<svg class="logo" viewBox="0 0 48 48"><path d="M24 20C19 15 12 15 6 
 const UP='<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',STOP='<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10"/></svg>';
 document.querySelectorAll('.mark').forEach(e=>e.innerHTML=LOGO);$('send').innerHTML=UP;
 let cfg=get('fh_cfg',{}),chats=get('fh_chats',[]),cur=null,img=null,ctl=null,mode='مذاكرة';
+const nativeKey=()=>{try{return window.A?.getKey?.()||''}catch{return ''}};
+if(cfg.key&&window.A?.setKey&&A.setKey(cfg.key)){delete cfg.key;put('fh_cfg',cfg)}
+cfg.key=nativeKey();
 const go=n=>[1,2,3].forEach(i=>$('s'+i).classList.toggle('on',i==n));
 const el=(t,c,x)=>{const e=document.createElement(t);e.className=c||'';if(x!=null)e.textContent=x;return e};
 $('hb').onclick=()=>$('help').style.display=$('help').style.display=='block'?'none':'block';
-$('n1').onclick=()=>{const k=$('key').value.trim();if(k.length<20)return $('e1').textContent='الصق المفتاح كامل. دوس مساعدة لو مش معاك.';cfg.key=k;put('fh_cfg',cfg);$('name').value=cfg.name||'';go(2)};
+$('n1').onclick=()=>{const k=$('key').value.trim();if(k.length<20)return $('e1').textContent='الصق المفتاح كامل. دوس مساعدة لو مش معاك.';if(!window.A?.setKey||!A.setKey(k))return $('e1').textContent='تعذر حفظ المفتاح المشفر على الجهاز.';cfg.key='';put('fh_cfg',cfg);$('name').value=cfg.name||'';go(2)};
 $('n2').onclick=()=>{const n=$('name').value.trim();if(!n)return $('e2').textContent='اكتب اسمك الأول.';cfg.name=n;put('fh_cfg',cfg);go(3);draw()};
 ['مذاكرة','حل الواجب','رياضيات','English','قراءة الكلمات'].forEach(m=>{const b=el('button',m==mode?'sel':'',m);b.onclick=()=>{mode=m;[...$('modes').children].forEach(x=>x.classList.toggle('sel',x==b))};$('modes').append(b)});
-function speak(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=/[\u0600-\u06FF]/.test(t)?'ar-EG':'en-US';u.rate=.85;speechSynthesis.speak(u)}
+function speak(t){if(window.A?.speakText){A.speakText(t);return}if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=/[\u0600-\u06FF]/.test(t)?'ar-EG':'en-US';u.rate=.85;speechSynthesis.speak(u)}
 function bubble(m){const d=el('div','m '+(m.role=='user'?'u':'a')),s=el('div','',m.text);s.dir='auto';d.append(s);
  if(m.role=='model'){const a=el('button','','اسمع'),c=el('button','','نسخ');a.onclick=()=>speak(s.textContent);c.onclick=()=>navigator.clipboard?.writeText(s.textContent).then(()=>c.textContent='تم النسخ');d.append(a,c)}
  $('log').append(d);$('log').scrollTop=1e9;return s}
@@ -97,11 +100,15 @@ $('new').onclick=()=>reset(null);
 $('menu').onclick=e=>{e.stopPropagation();const s=$('side');s.innerHTML='';
  const add=(t,f)=>{const b=el('button','',t);b.onclick=f;s.append(b)};
  add('إغلاق',()=>s.classList.remove('open'));chats.forEach(c=>add(c.title,()=>reset(c)));
- add('تغيير المفتاح أو الاسم',()=>{reset(null);$('key').value=cfg.key;go(1)});
+ add('تغيير المفتاح أو الاسم',()=>{reset(null);$('key').value=nativeKey();go(1)});
+ add('إعدادات الهاتف',()=>{s.innerHTML='';add('رجوع',()=>{$('menu').click()});[['الواي فاي','wifi'],['الصوت','sound'],['الشاشة والسطوع','display'],['التطبيقات','apps'],['إشعارات فهّيم','notifications'],['إعدادات فهّيم','app']].forEach(([label,panel])=>add(label,()=>window.A?.openPanel?.(panel)))});
  add('مسح كل المحادثات',function(){const b=s.lastChild;if(b.textContent!='دوس تاني للتأكيد')return b.textContent='دوس تاني للتأكيد';chats=[];put('fh_chats',chats);reset(null)});
  s.classList.add('open')};
 $('cam').onclick=()=>$('file').click();
-$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>10e6)return $('note').textContent='الصورة أكبر من اللازم';const r=new FileReader();r.onload=()=>{img={mimeType:f.type,data:r.result.split(',')[1]};$('note').textContent='الصورة جاهزة'};r.readAsDataURL(f)};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>10e6)return $('note').textContent='الصورة أكبر من اللازم';const r=new FileReader();r.onload=()=>{img={mimeType:f.type,data:r.result.split(',')[1]};$('note').textContent='الصورة جاهزة — جاري استخراج النص';if(window.A?.ocr)A.ocr(img.data)};r.readAsDataURL(f)};
+$('mic').onclick=()=>{if(window.A?.listen){$('note').textContent='جاري الاستماع...';A.listen()}else $('note').textContent='التحدث الصوتي غير متاح'};
+window.onVoiceResult=t=>{if(t){$('q').value=($('q').value?$('q').value+' ':'')+t;$('note').textContent='تم تحويل الصوت إلى نص'}else $('note').textContent='لم يتم التقاط كلام واضح'};
+window.onOcrResult=t=>{if(t&&t.trim()){$('q').value=($('q').value?'\n\n':'')+'النص المستخرج من الصورة:\n'+t;$('note').textContent='تم استخراج النص محليًا'}else $('note').textContent='تعذرت قراءة النص من الصورة'};
 async function send(){
  if(ctl)return ctl.abort();
  const text=$('q').value.trim();if(!text&&!img)return;
@@ -112,7 +119,7 @@ async function send(){
  const reply={role:'model',text:''},out=bubble(reply);out.className='wait';const me=ctl=new AbortController();$('send').innerHTML=STOP;
  const sys=`اسمك "فهّيم"، معلم صبور. اسم المستخدم ${cfg.name}. المادة: ${mode}. اشرح بالعربية البسيطة حتى الرياضيات، وفي English اكتب بالإنجليزية مع توضيح عربي. حل خطوة خطوة وراجع الحساب. لو الصورة غير واضحة أو لست متأكدًا قل ذلك. في قراءة الكلمات قسّمها لمقاطع بالتشكيل. بدون رموز تعبيرية وبدون Markdown أو LaTeX.`;
  try{
-  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+(cfg.model||'gemini-3.8-flash')+':streamGenerateContent?alt=sse',{method:'POST',signal:me.signal,headers:{'Content-Type':'application/json','x-goog-api-key':cfg.key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents})});
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+(cfg.model||'gemini-3.8-flash')+':streamGenerateContent?alt=sse',{method:'POST',signal:me.signal,headers:{'Content-Type':'application/json','x-goog-api-key':nativeKey()},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents})});
   if(!r.ok)throw r.status;
   const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
   for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const ls=buf.split('\n');buf=ls.pop();
@@ -124,7 +131,7 @@ async function send(){
  put('fh_chats',chats);if(ctl===me){ctl=null;$('send').innerHTML=UP}
 }
 $('send').onclick=send;
-if(cfg.key){go(3);draw()}else go(1);
+if(nativeKey()){go(3);draw()}else go(1);
 </script>
 <script src="local-storage.js"></script>
 </body>

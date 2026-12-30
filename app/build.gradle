@@ -11,8 +11,8 @@ android {
         applicationId 'com.abdo.words'
         minSdk 29
         targetSdk 34
-        versionCode 5
-        versionName '3.0'
+        versionCode 6
+        versionName '3.1'
     }
 }
 
@@ -21,9 +21,5 @@ dependencies {
     implementation 'com.google.firebase:firebase-auth'
     implementation 'com.google.firebase:firebase-firestore'
     implementation 'com.google.android.gms:play-services-auth:21.2.0'
-}
-
-// Faheem OCR dependency
-dependencies {
     implementation 'com.rmtheis:tess-two:9.1.0'
 }
